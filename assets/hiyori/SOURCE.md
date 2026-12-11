@@ -1,0 +1,7 @@
+# Mizunashi Hiyori
+
+Himiko / HENGE created Mizunashi Hiyori. The artist dedicated the original FBX and its textures to CC0 and explicitly allows embedding them in software, distributing the data and selling adaptations. The CC0 release covers the model and textures in the artist’s designated folders. [Artist, download and exact terms](https://booth.pm/en/items/6120660) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+The conversion uses the publicly redistributed `mizunashi2024.fbx` and matching texture maps from the liltoon-godot test project. The source FBX has SHA-256 `052789d550cafb6bf7179496cd3f2cf585d3e1784d83d8e99b7855061e024393`. The editor embeds the adapted model in `assets/hiyori/Mizunashi Hiyori.glb`. Its GLB metadata records the author, original listing, license, upstream hash and test-project revision. [Pinned source assets](https://github.com/hiinaspace/liltoon-godot/tree/4c3c5ed51137466bac26a2cb28687cb527fb2e73/unity/hiyori_fixture/Assets/Henge/MizunashiHiyori_202409)
+
+The editor version uses the artist’s climbing outfit, auburn hair and pink eyes. The eye and eyelash surfaces are separated along the original UV islands. The conversion retains the source weights and facial shape keys and adds names for the editor’s controls. It uses the original painted maps and shading derived from the artist’s normals. The application supplies the portable materials. The Unity SDK, lilToon code, emotes and third-party controllers are separate from this distribution.

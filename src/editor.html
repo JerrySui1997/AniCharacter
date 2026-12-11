@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>AniCharacter Studio</title><style>/* STUDIO_CSS */</style></head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" data-icon="brand"></span><strong>AniCharacter</strong><span class="studio">Studio</span></div>
+  <div class="document-status"><i id="save-dot"></i><span id="save-status" role="status">Opening cast…</span></div>
+  <div class="top-actions">
+    <button id="open-project" class="text-btn" title="Open a cast or a character recipe" aria-label="Open" disabled><i data-icon="folder"></i><span>Open</span></button>
+    <button id="save-project" class="text-btn" title="Save project" aria-label="Save project" disabled><i data-icon="save"></i><span>Save project</span></button>
+    <button id="export-avatar" class="primary" disabled><i data-icon="export"></i>Export avatar</button>
+  </div>
+</header>
+<main class="layout empty-cast">
+  <aside class="sidebar left">
+    <div class="side-heading" id="cast-heading" hidden><h2>Cast</h2><div class="small-actions"><button class="icon-btn" id="rename" title="Rename character" aria-label="Rename character"><i data-icon="edit"></i></button><button class="icon-btn" id="duplicate" title="Duplicate character" aria-label="Duplicate character"><i data-icon="copy"></i></button></div></div>
+    <button type="button" id="create-character" class="primary" aria-haspopup="dialog" disabled><i data-icon="plus"></i>Create New Character</button>
+    <div class="cast-imports">
+      <button type="button" id="import-character" class="import-character" aria-describedby="import-hint"><i data-icon="plus"></i>Import character</button>
+      <button type="button" id="import-model-folder" class="utility import-folder" aria-describedby="import-hint"><i data-icon="folder"></i>Import folder</button>
+    </div>
+    <p id="import-hint" class="import-hint">Choose one GLB, VRM, FBX, OBJ, PMX or PMD with its textures and any MTL file. Use Import folder for nested textures.</p>
+    <div class="roster" id="roster" role="group" aria-label="Characters"></div>
+    <div class="parts-heading" id="parts-heading" hidden><h2>Character parts</h2></div>
+    <nav id="part-nav" aria-label="Character parts" hidden></nav>
+    <div id="variation-controls" class="lower-nav" hidden><button id="variation-tab" class="variation-link"><i data-icon="dice"></i><span>Variation studio</span><i data-icon="arrow"></i></button></div>
+  </aside>
+  <section id="stage" class="stage" aria-label="3D character viewport">
+    <canvas id="view" aria-label="Interactive 3D character" aria-describedby="camera-hint"></canvas>
+    <div id="match-viewport-head" hidden><strong>Character preview</strong><label id="match-compare-label" hidden><input id="match-compare" type="checkbox"> Show starting face</label></div>
+    <div id="match-sculpt-overlay" aria-label="Facial sculpt handles" role="group" hidden></div>
+    <span id="match-preview-point" aria-hidden="true" hidden></span>
+    <div class="stage-head" id="stage-head" hidden><div class="stage-name"><span class="stage-label">Viewport</span><strong id="stage-name"></strong></div>
+    <div class="frame-pills" role="group" aria-label="Framing"><button data-frame="portrait" class="chosen"><i data-icon="portrait"></i>Portrait</button><button data-frame="full"><i data-icon="body"></i>Full body</button></div></div>
+    <p id="empty-stage" hidden>No characters yet</p>
+    <div id="problem" class="problem" role="alert" hidden></div>
+    <div class="camera-dock" id="camera-dock" hidden><label class="view-menu"><i data-icon="orbit"></i><select id="camera-view" aria-label="Camera view"><option value="front">Front</option><option value="threeQuarter">Three-quarter</option><option value="side">Profile</option><option value="back">Back</option></select></label><span class="divider"></span><button class="icon-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button class="icon-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button class="icon-btn" id="reset-view" title="Reset camera" aria-label="Reset camera"><i data-icon="frame"></i></button></div>
+    <div class="stage-foot" id="stage-foot" hidden><span id="camera-hint">Drag to orbit · Scroll to zoom</span><button id="grid" class="grid-btn" aria-pressed="false" title="Toggle ground grid"><i data-icon="grid"></i>Grid</button></div>
+  </section>
+  <aside class="sidebar right" id="inspector-sidebar" aria-label="Inspector" hidden>
+    <div class="inspector-bar"><span>Inspector</span><div class="small-actions"><button class="icon-btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button><button class="icon-btn" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><i data-icon="redo"></i></button></div></div>
+    <div class="inspector">
+      <div class="creator-field" id="studio-body-switch-wrap" hidden><label for="studio-body-switch">Change current body</label><select id="studio-body-switch" class="wide-select"></select></div>
+      <div id="inspector"></div>
+    </div>
+  </aside>
+  <section id="match-workspace" aria-labelledby="match-title" hidden>
+    <div class="match-head"><h2 id="match-title">Match face from pictures</h2><div class="match-actions"><button id="match-cancel" class="secondary">Cancel</button><button id="match-apply" class="primary" aria-describedby="match-apply-reason" disabled>Apply fit</button><p id="match-apply-reason" class="hint" role="status"></p></div></div>
+    <div class="match-intake">
+      <label class="secondary match-upload">Add pictures <input id="match-files" type="file" multiple accept="image/*" aria-label="Add pictures"></label>
+      <div class="choice-group" role="group" aria-label="Face editing mode"><button id="match-mode-match" aria-pressed="true">Match</button><button id="match-mode-sculpt" aria-pressed="false">Sculpt</button></div>
+    </div>
+    <div id="match-sculpt-tools" class="match-row" hidden>
+      <label class="match-field">Sculpt view <select id="match-sculpt-view"><option value="current">Current view</option><option value="front">Front</option><option value="quarterLeft">Three-quarter facing left</option><option value="quarterRight">Three-quarter facing right</option><option value="left">Profile facing left</option><option value="right">Profile facing right</option></select></label>
+      <label class="match-symmetry"><input id="match-symmetry" type="checkbox" checked> Symmetry</label>
+    </div>
+    <p id="match-guide" class="hint" aria-live="polite"></p>
+    <div id="match-tools" hidden>
+      <div class="match-row match-views">
+        <label class="match-field">Reference view <select id="match-picture"></select></label>
+        <label id="match-angle" class="match-field">Angle <select id="match-view"><option value="front">Front</option><option value="quarterLeft">Three-quarter facing left</option><option value="quarterRight">Three-quarter facing right</option><option value="left">Profile facing left</option><option value="right">Profile facing right</option></select></label>
+        <label id="match-turn" class="match-field">Turn <span><input id="match-yaw" type="range" min="-90" max="90" step="1" value="0"> <output id="match-degrees">0°</output></span></label>
+      </div>
+      <p id="match-landmark-source" class="hint" aria-live="polite"></p>
+      <div class="match-images"><canvas id="match-canvas" tabindex="0" aria-label="Reference landmarks" aria-describedby="match-landmark-source"></canvas></div>
+      <div id="match-landmark-tools" class="match-row">
+        <label class="match-field">Landmark <select id="match-point"></select></label><label><input type="checkbox" id="match-use"> Include</label>
+        <button id="match-crop" class="secondary">Frame face</button><button id="match-eyes" class="secondary">Guide with eyes</button>
+      </div>
+      <div id="match-reference-actions" class="match-row match-reference-actions">
+        <label title="Give this view less influence in the fit"><input id="match-supplement" type="checkbox"> Supplemental view</label>
+        <button id="match-remove" class="text-btn">Remove view</button>
+      </div>
+    </div>
+    <p id="match-status" class="hint" role="status" hidden></p>
+  </section>
+</main>
+<footer class="statusbar" id="statusbar" hidden><span><i class="status-light"></i>Local workspace</span><span id="geometry-info"></span><span id="pose-info">Relaxed pose</span></footer>
+<div id="toast" class="toast" hidden role="status"></div>
+<dialog id="create-dialog" aria-labelledby="create-title"><form id="create-form">
+  <div class="dialog-head"><h2 id="create-title">New character</h2></div>
+  <fieldset id="create-fields">
+    <div id="creator-choices">
+      <div class="creator-field"><label for="creator-body">Body</label><select id="creator-body" class="wide-select" autofocus></select></div>
+      <div class="creator-field"><label for="creator-face">Face</label><select id="creator-face" class="wide-select"></select></div>
+    </div>
+    <p id="create-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" id="cancel-create" class="secondary">Cancel</button><button type="submit" class="primary">Create character</button></div>
+  </fieldset>
+</form></dialog>
+<dialog id="paint-sample-dialog" aria-labelledby="paint-sample-title">
+  <h2 id="paint-sample-title">Sample face paint</h2>
+  <label class="field-label">Reference picture <input id="paint-sample-file" type="file" accept="image/*"></label>
+  <div id="paint-sample-preset" hidden><label class="field-label">Feature<select id="paint-sample-kind"><option value="iris">Iris</option><option value="brow">Eyebrow</option><option value="lash">Eyelashes</option></select></label>
+  <label class="field-label">Preset name<input id="paint-sample-name" maxlength="80"></label></div>
+  <canvas id="paint-sample-image" aria-label="Click a color in the reference" hidden></canvas>
+  <label class="field-label">Paint region <select id="paint-sample-region" class="wide-select">
+    <option value="skinTone">Skin tone</option><option value="cheekColor">Cheeks</option><option value="lipColor">Lips</option>
+    <option value="browColor">Brows</option><option value="lashColor">Lashes</option><option value="scleraColor">Eye white</option>
+    <option value="irisColor">Iris</option><option value="rimColor">Iris rim</option><option value="pupilColor">Pupil</option>
+  </select></label>
+  <output id="paint-sample-status" class="hint" role="status"></output>
+  <div class="dialog-actions"><button id="paint-sample-close" class="secondary">Close</button><button id="paint-sample-apply" class="primary" disabled>Use color</button></div>
+</dialog>
+<dialog id="export-dialog"><form method="dialog"><div class="dialog-head"><h2>Export avatar</h2><button class="icon-btn" value="cancel" aria-label="Close"><i data-icon="close"></i></button></div>
+  <p id="export-description">Export <strong id="export-name"></strong> with its current proportions and appearance.</p>
+  <label id="vrm-export-choice" class="export-choice"><input type="radio" name="export-format" value="vrm" checked><span><b id="vrm-export-title">VRM 1.0</b><small id="vrm-export-summary">Humanoid rig, expressions and hair springs</small></span></label>
+  <label class="export-choice"><input type="radio" name="export-format" value="glb"><span><b>Binary glTF (.glb)</b><small>Geometry, materials and available rig data</small></span></label>
+  <label class="export-choice"><input type="radio" name="export-format" value="recipe"><span><b>Character recipe (.anirecipe)</b><small>Settings and references to separately installed parts</small></span></label>
+  <p id="source-terms" class="hint" hidden></p>
+  <div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button type="button" id="download-avatar" class="primary">Export file</button></div>
+</form></dialog>
+<dialog id="rename-dialog"><form id="rename-form"><div class="dialog-head"><h2>Rename character</h2></div><label class="field-label" for="character-name">Character name</label><input id="character-name" type="text" maxlength="96" required><div class="dialog-actions"><button type="button" class="secondary" id="cancel-rename">Cancel</button><button class="primary" type="submit">Save name</button></div></form></dialog>
+<dialog id="folder-model-dialog" aria-labelledby="folder-model-title"><form method="dialog">
+  <div class="dialog-head"><h2 id="folder-model-title">Choose a model</h2></div>
+  <label class="field-label" for="folder-model-choice">Model in this folder</label>
+  <select id="folder-model-choice" class="wide-select" autofocus></select>
+  <div class="dialog-actions"><button type="submit" value="cancel" class="secondary">Cancel</button><button type="button" id="use-folder-model" class="primary">Import model</button></div>
+</form></dialog>
+<input id="project-file" type="file" accept=".anichar,.anirecipe,.json,application/json" hidden><input id="part-file" type="file" accept=".glb,model/gltf-binary" hidden>
+<input id="character-files" type="file" aria-label="Character model and local companion files" multiple hidden>
+<input id="model-folder" type="file" aria-label="Character model folder" webkitdirectory multiple hidden>
+<script>/* OPEN_BASES */</script>
+<script src="assets/local/groza-pack.js"></script>
+<script>/* STUDIO_JS */</script>
+</body></html>
+

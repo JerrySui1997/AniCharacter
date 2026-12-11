@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.cache/
+assets/local/
+__pycache__/
+*.pyc
+/AniCharacter.html
+/output/
+/docs/superpowers/
+/tools/cbru-face-study.mjs
+/tools/face-paint-browser-check.mjs
+/assets/amarillo/BlenderChan - Free.blend

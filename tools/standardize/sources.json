@@ -1,0 +1,36 @@
+{
+  "Kestern": {
+    "author": "Maxim Pankratov (Partaevil)", "url": "https://partaevil.gumroad.com/l/kestern",
+    "license": "User-supplied Blender edition. The artist's separate Sketchfab release is CC BY 4.0.",
+    "relatedRelease": "https://sketchfab.com/3d-models/alchemist-girl-original-work-6218b2ffd2a8433581be13ab4ef0f6e2", "original": "Kestern.zip"
+  },
+  "Mishu": {
+    "author": "Ryan Wheeler (ryanwheeler7321)", "url": "https://sketchfab.com/3d-models/mishu-d81f585fe0e04869a8943f7bed423647",
+    "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "original": "Mishu.blend"
+  },
+  "Cyber Girl": {
+    "author": "Rotmill", "url": "https://sketchfab.com/3d-models/cyber-girl-46640796f0dd4fbab5eba5262d542e25",
+    "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "original": "CyberGirl.fbx",
+    "copySource": "https://marvin-kehl.itch.io/thirdpersondemo"
+  },
+  "Audrey": {
+    "author": "ﾊﾁﾄﾞﾘ_ (monoTone)", "url": "https://booth.pm/ja/items/6607536", "original": "Audrey.zip",
+    "license": "Creator's bundled VN3 terms. Private modification allowed. Distribution of modified data and embedding it in distributed software are prohibited."
+  },
+  "Eri": {
+    "author": "なごんなごん", "url": "https://booth.pm/ja/items/3627940", "original": "Eri_Ver1.05.zip",
+    "license": "Creator's bundled VN3 terms. Personal noncommercial use. Redistribution prohibited. Contact the artist about software integration."
+  },
+  "Kuchencier": {
+    "author": "なごんなごん", "url": "https://booth.pm/ja/items/4810558", "original": "Kuchencier_Ver1.00.zip",
+    "license": "Creator's bundled VN3 terms. Personal noncommercial use. Contact the artist about software integration."
+  },
+  "Lan": {
+    "author": "しょーと (-Short-)", "url": "https://booth.pm/ja/items/6553504", "original": "Lan1.1.zip",
+    "license": "Creator's bundled VN3 terms. Editable original and modified data cannot be redistributed. Software embedding requires protection against extraction."
+  },
+  "Telimia": {
+    "author": "Maxim Pankratov (Partaevil)", "url": "https://sketchfab.com/3d-models/telimia-original-work-e4819a25e9494ade847cc1f3eff97d0d",
+    "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "original": "telimia-original-work.zip"
+  }
+}
